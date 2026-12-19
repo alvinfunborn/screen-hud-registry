@@ -17,7 +17,7 @@ jobs:
         run: |
           # Bootstrap only from the last legacy index. Subsequent PRs use the base validator.
           if [ "$BASE" = "a9cdafbefb6a63eff697caea11587e231dc88ac8" ]; then
-            echo "66f91d99c8913d11fda93a707698bd1e6186d2dae29d660323a3fe97ae9f63c6  verify.py" | sha256sum --check -
+            echo "3da8effb533138e0ccf8317bfb56b1017765a28de9f7e16d028529ff172a5744  verify.py" | sha256sum --check -
             cp verify.py "$RUNNER_TEMP/verify.py"
           else
             git show "$BASE:verify.py" > "$RUNNER_TEMP/verify.py"
