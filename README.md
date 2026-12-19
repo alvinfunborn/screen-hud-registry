@@ -1,9 +1,12 @@
 # Screen HUD 公共索引
 
-在 Screen HUD 的插件库选择 GitHub，连接 alvinfunborn/screen-hud-registry。桌面端固定官方公钥，并独立验证下载包的签名和清单。
+用户可在 Screen HUD 插件库连接 GitHub 仓库 `alvinfunborn/screen-hud-registry`。也可以导入作者直接分享的 .hudplugin 文件，或使用其他公开索引。提交公共索引是可选步骤。
 
-## 审核
+## 提交版本
 
-发布者提交版本、源码、访问范围、公钥和 Release 摘要。维护者应核对发布来源和权限，检查版本递增及兼容性。变更必须递增 sequence，撤回的摘要加入 revoked 并从有效条目移除。维护者在可信设备签署 index.json，签名文件为 index.json.sig。请保留 LF 换行。
+1. 在自己的仓库发布 Release，标签为 vX.Y.Z，附件名为 <id>-X.Y.Z.hudplugin。提供源码、变更说明和所需访问范围。
+2. 在 index.json 的 entries 填写 id、title、version、api、runtime、repository 和 sha256。摘要取自包内 payload 的 UTF-8 字节。更新时保留 ID、仓库及运行方式，提高三段式版本号。
+3. 修改索引时递增 sequence。撤回版本须从 entries 移除，并将摘要追加到 revoked。修改说明无需更改序号。
+4. 运行 python verify.py --download 后提交 PR。检查任务只解析清单及变更资产，不执行插件代码。维护者仍需复核来源和权限。
 
-使用 python verify.py --download 复核公开资产。PR 检查使用基准分支的只读校验器，验证新资产签名、摘要和清单。下载内容不执行。签名只能标识对应公钥，代码安全仍需人工审核。
+摘要只检查内容一致性。公开收录和通过自动检查都无法保证插件安全。详见 [Screen HUD SDK](https://github.com/alvinfunborn/screen-hud/blob/main/docs/sdk.md)。
