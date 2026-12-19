@@ -1,0 +1,22 @@
+name: Review index
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check changed release assets with the base branch validator
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:verify.py" > "$RUNNER_TEMP/verify.py"
+          git show "$BASE:publisher.pub" > "$RUNNER_TEMP/publisher.pub"
+          git show "$BASE:check.cjs" > "$RUNNER_TEMP/check.cjs"
+          git show "$BASE:index.json" > "$RUNNER_TEMP/previous.json"
+          python -I "$RUNNER_TEMP/verify.py" index.json --previous "$RUNNER_TEMP/previous.json" --download
