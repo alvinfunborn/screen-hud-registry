@@ -2,6 +2,10 @@
 
 用户可在 Screen HUD 插件库连接 GitHub 仓库 `alvinfunborn/screen-hud-registry`。也可以导入作者直接分享的 .hudplugin 文件，或使用其他公开索引。提交公共索引是可选步骤。
 
+## 兼容性
+
+Screen HUD 1.1 起支持 API 2。声明可选资源时，索引验证器检查 GitHub 固定提交、文件大小和摘要格式。宿主按用户操作下载并校验。修改验证规则和提交新插件分两次送审，检查始终使用主分支上的验证器。
+
 ## 提交版本
 
 1. 在自己的仓库发布 Release，标签为 vX.Y.Z，附件名为 <id>-X.Y.Z.hudplugin。提供源码、变更说明和所需访问范围。
