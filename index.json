@@ -27,8 +27,26 @@
       "runtime": "html",
       "repository": "alvinfunborn/screen-hud-plugins",
       "sha256": "dd235a3043f6884ea6b07b7f625ebdf7ff316e9cad1f34396b8b2504fd8a282b"
+    },
+    {
+      "id": "org.screenhud.helloworld",
+      "title": "HelloWorld",
+      "version": "1.1.0",
+      "api": 1,
+      "runtime": "html",
+      "repository": "alvinfunborn/screen-hud-plugins",
+      "sha256": "24c46ab09da64526a13e93c37f9040a77801db65f875a92ae64d6fa7daf83aef"
+    },
+    {
+      "id": "org.screenhud.facerecognition",
+      "title": "FaceRecognition",
+      "version": "1.1.0",
+      "api": 2,
+      "runtime": "python-html",
+      "repository": "alvinfunborn/screen-hud-plugins",
+      "sha256": "a955e46c272999879c6ce706d5a4a3d04574a6533f4ed56545b37adba2ab1e8f"
     }
   ],
-  "sequence": 2,
+  "sequence": 3,
   "revoked": []
 }
