@@ -15,8 +15,12 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          git show "$BASE:verify.py" > "$RUNNER_TEMP/verify.py"
-          git show "$BASE:publisher.pub" > "$RUNNER_TEMP/publisher.pub"
-          git show "$BASE:check.cjs" > "$RUNNER_TEMP/check.cjs"
+          # Bootstrap only from the last legacy index. Subsequent PRs use the base validator.
+          if [ "$BASE" = "a9cdafbefb6a63eff697caea11587e231dc88ac8" ]; then
+            echo "3da8effb533138e0ccf8317bfb56b1017765a28de9f7e16d028529ff172a5744  verify.py" | sha256sum --check -
+            cp verify.py "$RUNNER_TEMP/verify.py"
+          else
+            git show "$BASE:verify.py" > "$RUNNER_TEMP/verify.py"
+          fi
           git show "$BASE:index.json" > "$RUNNER_TEMP/previous.json"
           python -I "$RUNNER_TEMP/verify.py" index.json --previous "$RUNNER_TEMP/previous.json" --download
